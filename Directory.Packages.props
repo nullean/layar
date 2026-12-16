@@ -7,14 +7,14 @@
   </ItemGroup>
   <ItemGroup>
     <!-- Runtime dependencies -->
-    <PackageVersion Include="System.Numerics.Tensors" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.ML.OnnxRuntime" Version="1.31.1" />
+    <PackageVersion Include="System.Numerics.Tensors" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
     <PackageVersion Include="TorchSharp" Version="0.107.0" />
     <PackageVersion Include="TorchSharp-cpu" Version="0.107.0" />
   </ItemGroup>
   <ItemGroup>
     <!-- Test dependencies -->
-    <PackageVersion Include="TUnit" Version="1.83.8" />
+    <PackageVersion Include="TUnit" Version="1.90.6" />
     <PackageVersion Include="AwesomeAssertions" Version="9.6.0" />
   </ItemGroup>
   <ItemGroup>
@@ -23,12 +23,12 @@
   </ItemGroup>
   <ItemGroup>
     <!-- Test infrastructure -->
-    <PackageVersion Include="GitHubActionsTestLogger" Version="3.0.5" />
+    <PackageVersion Include="GitHubActionsTestLogger" Version="3.0.6" />
   </ItemGroup>
   <ItemGroup>
     <!-- Build script dependencies -->
     <!-- Runna.Fs needs FSharp.Core 11.0.101 or later; only build/scripts uses it -->
-    <PackageVersion Include="FSharp.Core" Version="11.0.101" />
+    <PackageVersion Include="FSharp.Core" Version="11.0.102" />
     <PackageVersion Include="Runna.Fs" Version="0.2.1" />
     <!-- build/scripts opens Proc.Fs directly, so it references it rather than relying on Runna.Fs -->
     <PackageVersion Include="Proc.Fs" Version="0.22.1" />
