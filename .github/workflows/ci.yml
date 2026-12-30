@@ -23,7 +23,7 @@ jobs:
   # included, to have passed on the released commit.
   build:
     if: github.event_name != 'release'
-    uses: nullean/.github/.github/workflows/dotnet-ci.yml@e21d5f59405aa7078e51825cd4c407191e28562f # v1.6.1
+    uses: nullean/.github/.github/workflows/dotnet-ci.yml@6cc1a2323158b7d8ee4447d816c3fb0fa2b585ca # v1.8.0
     permissions:
       contents: read
     with:
@@ -32,7 +32,7 @@ jobs:
       packages-path: build/output
 
   zizmor:
-    uses: nullean/.github/.github/workflows/zizmor.yml@e21d5f59405aa7078e51825cd4c407191e28562f # v1.6.1
+    uses: nullean/.github/.github/workflows/zizmor.yml@6cc1a2323158b7d8ee4447d816c3fb0fa2b585ca # v1.8.0
     permissions:
       contents: read
 
@@ -61,7 +61,7 @@ jobs:
       with:
         persist-credentials: false
 
-    - uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
+    - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
       with:
         cache: false # this workflow publishes what it builds; never restore a cache a PR could have written
       env:
@@ -116,7 +116,7 @@ jobs:
   release:
     if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'v')
     needs: zizmor
-    uses: nullean/.github/.github/workflows/release.yml@e21d5f59405aa7078e51825cd4c407191e28562f # v1.6.1
+    uses: nullean/.github/.github/workflows/release.yml@6cc1a2323158b7d8ee4447d816c3fb0fa2b585ca # v1.8.0
     permissions:
       actions: read # the main-green gate reads main's runs
       contents: write
@@ -138,7 +138,7 @@ jobs:
         with:
           name: release-packages
           path: packages
-      - uses: nullean/.github/actions/nuget-publish@e21d5f59405aa7078e51825cd4c407191e28562f # v1.6.1
+      - uses: nullean/.github/actions/nuget-publish@6cc1a2323158b7d8ee4447d816c3fb0fa2b585ca # v1.8.0
         with:
           user: ${{ secrets.NUGET_USER }}
           packages-path: packages
@@ -156,7 +156,7 @@ jobs:
           persist-credentials: false
 
       - name: Build documentation
-        uses: elastic/docs-builder@036a375759d876e2df67955ebec0382cd6b09249 # v1
+        uses: elastic/docs-builder@af655b8f3db0e13aa103f7a55bec0c877c9a44bf # v1.92.0
         env:
           FEATURE_NAVIGATION_PREVIEW: true
 
